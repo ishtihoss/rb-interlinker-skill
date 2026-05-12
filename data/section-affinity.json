@@ -1,0 +1,61 @@
+{
+  "_comment": "Maps heading-pattern (case-insensitive) → preferred catalog pool/destination. The picker reads the nearest H1/H2/H3 to each candidate anchor and prefers the matching pool when a tight-fit candidate exists there. Editable by SEO — no engineering required.",
+  "rules": [
+    {
+      "headingPatterns": ["startup cost", "financing", "capital", "investment", "budget", "loan"],
+      "prefer": {
+        "pool": "brand",
+        "urlContains": ["/services/financial-services", "/financing"]
+      },
+      "rationale": "Money-topic sections should link to the financial services hub, not to category pages."
+    },
+    {
+      "headingPatterns": ["specs", "specifications", "inventory", "equipment", "model", "fleet"],
+      "prefer": {
+        "pool": "category",
+        "urlContains": ["/cp/"]
+      },
+      "rationale": "Spec/inventory sections should link to fine-grained /cp/ category pages where readers can browse units."
+    },
+    {
+      "headingPatterns": ["shipping", "logistics", "freight", "hauling", "transport"],
+      "prefer": {
+        "pool": "brand",
+        "urlContains": ["/services", "shipping", "logistics", "freight"]
+      },
+      "rationale": "Logistics sections should link to freight/shipping/logistics resource pages."
+    },
+    {
+      "headingPatterns": ["register", "get started", "sign up", "bid", "how to bid"],
+      "prefer": {
+        "pool": "brand",
+        "urlContains": ["/buying", "register", "/sign-up", "/account"]
+      },
+      "rationale": "Onboarding sections should link to the buyer-registration funnel."
+    },
+    {
+      "headingPatterns": ["sell", "selling", "consign", "list your equipment", "how to sell"],
+      "prefer": {
+        "pool": "brand",
+        "urlContains": ["/selling", "/consign"]
+      },
+      "rationale": "Seller-side sections should link to the how-to-sell guides and consignor funnel."
+    },
+    {
+      "headingPatterns": ["market trends", "demand", "pricing", "outlook", "market report"],
+      "prefer": {
+        "pool": "blog",
+        "tagsContain": ["market", "trends", "report"]
+      },
+      "rationale": "Market-context sections should link to market-trends reports and /cp/ market pages."
+    },
+    {
+      "headingPatterns": ["upcoming", "next auction", "calendar", "schedule", "save the date"],
+      "prefer": {
+        "pool": "category",
+        "urlContains": ["/heavy-equipment-auctions/"]
+      },
+      "rationale": "Upcoming-event sections should link to /heavy-equipment-auctions/ event pages — same city or region when one exists."
+    }
+  ]
+}

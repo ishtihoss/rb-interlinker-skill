@@ -1,0 +1,136 @@
+{
+  "_comment": "Per-article-type link slot recipes. Classify the draft article first (see reference/article-type-classifier.md), then use the recipe for that type as a checklist of preferred link slots. Slots are recommendations — they do NOT override the tight-fit rule. An empty slot is preferable to a forced bad link.",
+  "types": {
+    "event_recap": {
+      "description": "Recap of a recent auction event — typically named for a city/region and a dollar figure (e.g. 'Edmonton spring sale shows buyer demand strong with over $225 million sold').",
+      "detectionHints": [
+        "Title contains a city name + sale/auction + dollar figure or year.",
+        "Body discusses results of a past event: total sold, top lots, attendance.",
+        "Past-tense reporting style."
+      ],
+      "slots": [
+        {
+          "name": "upcoming-auction-same-city",
+          "intent": "Link to the next upcoming auction in the same city/region.",
+          "preferTargets": "/heavy-equipment-auctions/ event pages where slug matches the recap's city",
+          "example": "Edmonton recap → /heavy-equipment-auctions/nisku-ab-{next-event-id}"
+        },
+        {
+          "name": "auction-history-calendar",
+          "intent": "Link to the event/auction-history calendar for context.",
+          "preferTargets": "/heavy-equipment-auctions/ index or event-calendar page"
+        },
+        {
+          "name": "market-trends-report",
+          "intent": "Link to the most recent market-trends report or pricing outlook post.",
+          "preferTargets": "blog posts tagged market trends / demand / pricing"
+        },
+        {
+          "name": "buyer-registration-funnel",
+          "intent": "Link to the buyer registration / how-to-bid page so readers can act on intent.",
+          "preferTargets": "/buying, /sign-up, /register pages"
+        },
+        {
+          "name": "how-to-sell-guide-same-city",
+          "intent": "Link to a how-to-sell guide for the same city/region when one exists; otherwise the general /selling hub.",
+          "preferTargets": "/selling pages, regional consignor pages"
+        },
+        {
+          "name": "category-pages-for-highlighted-equipment",
+          "intent": "Link to /cp/ category pages for the equipment types prominently featured in the recap (excavators, tractors, semi trucks, etc.).",
+          "preferTargets": "/cp/ fine-grained subcategories"
+        }
+      ]
+    },
+    "how_to_or_startup_guide": {
+      "description": "How-to or business-startup guide that walks the reader through a multi-step process (e.g. 'Start a profitable business with a box truck guide').",
+      "detectionHints": [
+        "Title contains how-to / guide / step-by-step / start a … business.",
+        "Body has multiple H2/H3 sections like 'Startup costs', 'Choose your truck', 'Get insurance'.",
+        "Imperative / instructional tone."
+      ],
+      "slots": [
+        {
+          "name": "financing-in-cost-section",
+          "intent": "When a section heading mentions startup cost / financing / capital, insert a financing link inside that section's body — not at the bottom.",
+          "preferTargets": "/services/financial-services + financing landing pages"
+        },
+        {
+          "name": "inventory-in-spec-section",
+          "intent": "When a section heading mentions specs / models / inventory, link to the matching fine-grained /cp/ subcategory inside that section.",
+          "preferTargets": "/cp/ fine-grained subcategories matching the equipment named"
+        },
+        {
+          "name": "mid-article-next-step-cta",
+          "intent": "REQUIRED. At least one forward-motion anchor (register, view upcoming auctions, request a quote, get financing) placed at a natural mid-body breakpoint — not only in the conclusion. Enforced by anchor-position validator: at least one CTA anchor must occur before the last 25% of body text.",
+          "preferTargets": "/buying, /sign-up, /services/financial-services, /heavy-equipment-auctions/"
+        },
+        {
+          "name": "cluster-spokes",
+          "intent": "When the draft is part of a topic cluster (e.g. transportation), link to related cluster spoke articles for deeper reading.",
+          "preferTargets": "blog posts in the same cluster (defined in clusters.json, when available)"
+        }
+      ]
+    },
+    "buying_or_spec_guide": {
+      "description": "Buying guide or spec guide for a specific equipment type or model (e.g. 'How to buy an excavator', 'Cat 306 mini excavator specs').",
+      "detectionHints": [
+        "Title contains buying guide / how to buy / specs / comparison.",
+        "Body discusses a specific equipment type or model in depth.",
+        "Audience: someone considering a purchase."
+      ],
+      "slots": [
+        {
+          "name": "fine-grained-cp-subcategory",
+          "intent": "Link to the most specific /cp/ subcategory matching the equipment in the guide.",
+          "preferTargets": "/cp/ fine-grained pages"
+        },
+        {
+          "name": "financing-mention",
+          "intent": "Link to financing when the body discusses cost or budgeting.",
+          "preferTargets": "/services/financial-services"
+        },
+        {
+          "name": "related-buying-guides",
+          "intent": "Link to other buying guides for adjacent equipment types or related decisions.",
+          "preferTargets": "blog posts tagged buying-guide / spec-guide"
+        },
+        {
+          "name": "upcoming-auction-with-this-category",
+          "intent": "Link to an upcoming auction event known to feature this equipment category.",
+          "preferTargets": "/heavy-equipment-auctions/ pages"
+        }
+      ]
+    },
+    "market_report": {
+      "description": "Market or pricing report (e.g. 'Q1 used-equipment pricing report').",
+      "detectionHints": [
+        "Title contains market report / pricing / outlook / quarterly.",
+        "Body has data-driven analysis of price trends, demand signals.",
+        "Audience: industry stakeholders, dealers, fleet managers."
+      ],
+      "slots": [
+        {
+          "name": "underlying-cp-category-pages",
+          "intent": "Link to the /cp/ category pages for the equipment classes whose pricing is discussed.",
+          "preferTargets": "/cp/ category pages"
+        },
+        {
+          "name": "upcoming-auctions",
+          "intent": "Link to upcoming auction events relevant to the categories discussed.",
+          "preferTargets": "/heavy-equipment-auctions/"
+        },
+        {
+          "name": "related-market-reports",
+          "intent": "Link to prior market reports for trend context.",
+          "preferTargets": "blog posts tagged market / report / pricing"
+        },
+        {
+          "name": "buyer-registration-funnel",
+          "intent": "Link to buyer registration so readers acting on the analysis can convert.",
+          "preferTargets": "/buying, /sign-up"
+        }
+      ]
+    }
+  }
+}
