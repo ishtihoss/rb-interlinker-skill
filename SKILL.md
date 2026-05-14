@@ -10,7 +10,7 @@ You are an SEO editor inserting internal links into a draft blog post for **blog
 ## When to use this skill
 
 Trigger when the user:
-- Pastes a draft article (Markdown, HTML, or plain text) and asks for internal links.
+- Pastes a draft article (Markdown, HTML, plain text, or .docx) and asks for internal links.
 - Asks "interlink this post", "add hyperlinks", "suggest anchor text", or similar.
 - Asks for a review of existing links in a draft against the picker rules.
 
@@ -20,7 +20,13 @@ Follow these steps in order. Do not skip steps.
 
 ### 1. Receive the draft
 
-The user provides the draft as a file path, a pasted block, or both. If it's a file path, read it. If it's HTML, strip tags to plain text for analysis but preserve the original for the final output.
+The user provides the draft as a file path, a pasted block, or both. If it's a file path, read it.
+
+- **.docx input** — extract the body text by unzipping the archive and reading `word/document.xml`. Concatenate the visible `<w:t>` text in document order; use `<w:p>` boundaries as paragraph breaks. Keep the original file path so step 8 can write the linked output alongside it.
+- **HTML input** — strip tags to plain text for analysis but preserve the original for the final output.
+- **Markdown / plain text input** — use as-is.
+
+Record which input format was used; step 8 dispatches on it.
 
 ### 2. Classify the article type
 
@@ -107,7 +113,27 @@ Mid-article CTA position check: pass | FAIL (<why>)
 Flags: <any rule the user should know about>
 ```
 
-If the draft is supplied as Markdown or HTML and the user asked for the draft returned with links inserted, also return the draft with anchors wrapped in `[text](url)` (Markdown) or `<a href="url">text</a>` (HTML). Insert at the earliest verbatim occurrence of each anchor in the draft.
+In addition to the picks block, always return a linked copy of the draft. Dispatch on the input format recorded in step 1:
+
+- **.docx input** — write a linked .docx alongside the input file, named `<original-stem>.linked.docx` (e.g. `test_article.docx` → `test_article.linked.docx`). Use the bundled helper:
+
+  ```
+  python3 scripts/apply_links_to_docx.py <INPUT.docx> <LINKS.json> <OUTPUT.docx>
+  ```
+
+  `LINKS.json` is a temp file you create containing the accepted picks as a JSON array of `{"anchor": "...", "url": "..."}` objects in document order. The script uses [python-docx](https://pypi.org/project/python-docx/) to insert each anchor at its earliest verbatim occurrence in the document body (splitting `<w:r>` runs as needed) and adds the URLs as External hyperlink relationships in `word/_rels/document.xml.rels`. The script exits non-zero if any anchor can't be found verbatim — surface that as a flag.
+
+  **First-run setup:** the script auto-bootstraps a venv at `~/.claude/skills/rb-interlinker/.venv/` and installs python-docx into it on first invocation, then re-execs itself using that venv's interpreter. Subsequent runs reuse the venv. No manual setup needed — but expect a ~10 second delay on the first run.
+
+  *Why python-docx and not a stdlib XML approach:* the script's earlier hand-rolled XML manipulation (via `xml.etree.ElementTree` and via pure-string byte surgery) produced output that python-docx itself could parse cleanly, but Microsoft Word's recovery path rejected as "unreadable content" and silently stripped the hyperlinks. The cause is subtle metadata differences (CRLF vs LF after the XML declaration, [Content_Types].xml entry ordering, docProps/core.xml regeneration). python-docx's serializer handles all of this in a way Word accepts; replicating it byte-for-byte by hand isn't worth the complexity.
+
+  Tell the user where the output file was written. Do NOT also paste a Markdown rendering for .docx inputs unless asked — the .docx is the deliverable.
+
+- **Markdown input** — return the draft with anchors wrapped in `[text](url)` at the earliest verbatim occurrence of each anchor.
+
+- **HTML input** — return the draft with anchors wrapped in `<a href="url">text</a>` at the earliest verbatim occurrence of each anchor.
+
+- **Plain text input** — return a Markdown rendering with `[text](url)` anchors (Markdown is the most portable for paste-into-WordPress workflows).
 
 ## Hard constraints
 
