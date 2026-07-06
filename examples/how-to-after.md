@@ -23,7 +23,7 @@ When you're ready to shop, browse [used box trucks](https://www.rbauction.com/cp
 
 ## DOT and MC compliance
 
-Even if you don't need a CDL, your business will need a [DOT number and MC authority](https://blog.rbauction.com/cdls-everything-you-need-to-know/) once you start hauling for hire across state lines. Get these set up before you start dispatching loads — operating without them is an expensive mistake.
+Even if you don't need a CDL, your business will need a [DOT number and MC authority](https://blog.ritchiebros.com/cdls-everything-you-need-to-know/) once you start hauling for hire across state lines. Get these set up before you start dispatching loads — operating without them is an expensive mistake.
 
 Other compliance items: commercial insurance (different from personal auto), an IFTA registration if you operate in multiple states, and a UCR filing each year.
 
@@ -75,7 +75,7 @@ If you're ready to start a box truck business, the next steps are talking to a l
 → rationale: Buyer hub is the next-step destination for a reader ready to shop; placed mid-body before the last 25% to satisfy the mid-article CTA rule.
 
 [anchor: "DOT number and MC authority"]
-→ target: https://blog.rbauction.com/cdls-everything-you-need-to-know/
+→ target: https://blog.ritchiebros.com/cdls-everything-you-need-to-know/
 → pool: blog
 → priority: no
 → slot: cluster-spokes

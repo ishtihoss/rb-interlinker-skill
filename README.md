@@ -1,6 +1,6 @@
-# RB Interlinker — a Claude Skill for blog.rbauction.com copywriters
+# RB Interlinker — a Claude Skill for blog.ritchiebros.com copywriters
 
-A Claude Skill that helps copywriters insert high-quality internal links into draft blog posts for **blog.rbauction.com** before publishing. It encodes the exact rules used by the production retroactive interlinking pipeline so drafts ship with the same link quality the existing 381-post corpus is being upgraded to.
+A Claude Skill that helps copywriters insert high-quality internal links into draft blog posts for **blog.ritchiebros.com** before publishing. It encodes the exact rules used by the production retroactive interlinking pipeline so drafts ship with the same link quality the existing 381-post corpus is being upgraded to.
 
 ## What it does
 
@@ -105,4 +105,4 @@ MIT — see `LICENSE`.
 
 ## Acknowledgements
 
-Built from the rules and catalog of the blog.rbauction.com internal interlinking pipeline (2026-05). See the parent PRD for the full system design.
+Built from the rules and catalog of the blog.ritchiebros.com internal interlinking pipeline (2026-05). See the parent PRD for the full system design.

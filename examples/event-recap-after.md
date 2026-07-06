@@ -19,7 +19,7 @@ The strongest demand came from:
 
 ## Market trends behind the demand
 
-The strong results reflect broader [market trends](https://blog.rbauction.com/used-equipment-market-pricing-outlook/) we've been tracking across used equipment pricing. Demand from owner-operators and fleet expansion buyers has stayed resilient through Q1.
+The strong results reflect broader [market trends](https://blog.ritchiebros.com/used-equipment-market-pricing-outlook/) we've been tracking across used equipment pricing. Demand from owner-operators and fleet expansion buyers has stayed resilient through Q1.
 
 ## What's next for Edmonton
 
@@ -63,7 +63,7 @@ If you missed this sale, [bid registration](https://www.rbauction.com/buying) is
 → rationale: Wheel loaders category page is titled "Front End Loaders For Sale" — exact topical match.
 
 [anchor: "market trends"]
-→ target: https://blog.rbauction.com/used-equipment-market-pricing-outlook/
+→ target: https://blog.ritchiebros.com/used-equipment-market-pricing-outlook/
 → pool: blog
 → priority: yes
 → slot: market-trends-report

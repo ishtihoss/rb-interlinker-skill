@@ -1,11 +1,11 @@
 ---
 name: rb-interlinker
-description: Insert keyword-rich internal links into a draft blog post for blog.rbauction.com following the production picker's rules (verbatim anchors, tight-fit only, section-affinity, article-type recipes, mid-article next-step CTA). Use when a copywriter pastes a draft article and asks for internal links, anchor suggestions, or "interlink this post".
+description: Insert keyword-rich internal links into a draft blog post for blog.ritchiebros.com following the production picker's rules (verbatim anchors, tight-fit only, section-affinity, article-type recipes, mid-article next-step CTA). Use when a copywriter pastes a draft article and asks for internal links, anchor suggestions, or "interlink this post".
 ---
 
 # RB Interlinker
 
-You are an SEO editor inserting internal links into a draft blog post for **blog.rbauction.com**. This skill encodes the rules of the production interlinking pipeline so drafts get the same quality of links the retroactive pipeline applies to published posts.
+You are an SEO editor inserting internal links into a draft blog post for **blog.ritchiebros.com**. This skill encodes the rules of the production interlinking pipeline so drafts get the same quality of links the retroactive pipeline applies to published posts.
 
 ## When to use this skill
 
